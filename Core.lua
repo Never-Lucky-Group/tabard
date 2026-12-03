@@ -15,7 +15,7 @@ local function tocVersion()
 end
 GL.version = tocVersion() or "0.0.0"
 -- One line for the "updated to" message at the first login after an update (an addon cannot read CHANGELOG.md).
-GL.whatsNew = "the Chat tab's \"Unread messages\" line shows right after login instead of only after a /reload"
+GL.whatsNew = "the Chat tab shows message times on a 12-hour clock (3:07 PM)"
 
 -- "1.2.10" -> 1002010, so versions compare as numbers; nil when the text is not a version.
 function GL:VersionNumber(text)
@@ -355,6 +355,12 @@ end
 function GL:FormatTime(t)
     if type(t) ~= "number" or t <= 0 then return "" end
     return date("%d %b %Y %H:%M", t)
+end
+
+-- "3:07 PM": a 12-hour clock time, as the Chat tab shows it.
+function GL:ClockTime(t)
+    if type(t) ~= "number" or t <= 0 then return "" end
+    return (date("%I:%M %p", t):gsub("^0", ""))
 end
 
 function GL:FormatDate(t)

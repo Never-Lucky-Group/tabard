@@ -1865,7 +1865,7 @@ function chatUI.build()
         function(row)
             row.time = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
             row.time:SetPoint("LEFT", row, "LEFT", 8, 0)
-            row.time:SetWidth(36)
+            row.time:SetWidth(54)
             row.time:SetJustifyH("LEFT")
             row.time:SetTextColor(0.62, 0.62, 0.62)
             row.author = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -1891,7 +1891,7 @@ function chatUI.build()
                 local truncated = self.text.IsTruncated and self.text:IsTruncated()
                 if truncated then
                     lines[#lines + 1] = { data.author .. ": " .. data.text }
-                    lines[#lines + 1] = { date("%a %d %b %Y %H:%M", data.seconds), 0.62, 0.62, 0.62 }
+                    lines[#lines + 1] = { date("%a %d %b %Y ", data.seconds) .. GL:ClockTime(data.seconds), 0.62, 0.62, 0.62 }
                 end
                 if not data.member then lines[#lines + 1] = { "Not in Tabard's records", 0.62, 0.62, 0.62 } end
                 if #lines > 0 then tooltipLines(self, lines) end
@@ -1929,7 +1929,7 @@ function chatUI.build()
             row.time:Show() row.author:Show() row.text:Show()
             -- Looked up on every draw, so a ledger change shows without rebuilding the rows (the tooltip reads it too).
             data.member = GL:Member(chatUI.guild, data.author)
-            setText(row.time, date("%H:%M", data.seconds))
+            setText(row.time, GL:ClockTime(data.seconds))
             local r, g, b = 1, 1, 1
             if data.member then r, g, b = GL:ClassColor(data.member.class) end
             row.author:SetTextColor(r, g, b)
